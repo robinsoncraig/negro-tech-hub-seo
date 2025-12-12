@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negro Tech Hub: 2025–2026 Technical SEO Blueprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Chosen Palette: Warm Tech Slate */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9; /* Stone-50 */
+            color: #1c1917; /* Stone-900 */
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Chart Container Strict Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        /* Entity Graph Connector Lines (CSS Only, No SVG) */
+        .connector-line {
+            position: absolute;
+            background-color: #d6d3d1; /* Stone-300 */
+            z-index: 0;
+            transition: background-color 0.3s ease;
+        }
+        .node {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Active State Classes for Graph */
+        .node.active-node {
+            border-color: #ea580c; /* Orange-600 */
+            background-color: #fff7ed; /* Orange-50 */
+        }
+        .connector-line.active-line {
+            background-color: #ea580c;
+        }
+
+        /* Timeline Transition */
+        .timeline-content {
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .timeline-content.expanded {
+            max-height: 500px;
+            opacity: 1;
+        }
+    </style>
+    <!-- Application Structure Plan: A single-page dashboard designed for developers. It breaks the report into 5 modular "Technical Stations": Content Engineering, Entity Mapping, Health Monitoring, Execution Roadmap, and Analytics. This non-linear structure allows engineers to jump to the tool they need (e.g., checking Schema requirements) without scrolling through a text-heavy document. -->
+    <!-- Visualization & Content Choices: 
+         1. ACU Builder (Tabs): Compares modular content types dynamically.
+         2. Entity Graph (CSS Nodes): Visualizes semantic relationships for schema implementation (No SVG).
+         3. CWV Lab (Chart.js Gauge): Simulates metric targets interactively.
+         4. Roadmap (Accordion): Organizes the 12-month plan into clickable phases.
+         5. KPI Radar (Chart.js Polar): Shows the multi-faceted success metrics.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+</head>
+<body class="antialiased selection:bg-orange-200 selection:text-orange-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold tracking-tight text-slate-800">Negro Tech Hub <span class="text-orange-600">.Blueprint</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#gso-engine" class="text-sm font-medium text-stone-600 hover:text-orange-600 transition-colors">GSO Engine</a>
+                    <a href="#entity-graph" class="text-sm font-medium text-stone-600 hover:text-orange-600 transition-colors">Entity Graph</a>
+                    <a href="#tech-health" class="text-sm font-medium text-stone-600 hover:text-orange-600 transition-colors">Tech Health</a>
+                    <a href="#roadmap" class="text-sm font-medium text-stone-600 hover:text-orange-600 transition-colors">Roadmap</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-stone-50 pt-16 pb-12 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800 mb-6">
+                    2025–2026 Strategic Roadmap
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
+                    Technical SEO, GSO & AEO <br class="hidden md:block" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">Domination Strategy</span>
+                </h1>
+                <p class="text-lg text-stone-600 mb-8 leading-relaxed">
+                    A developer-first blueprint for achieving <strong>Answer Ownership Rate (AOR)</strong> dominance and maximum Indexation Efficiency. Optimized for AI Overviews, SGE, and ChatGPT Search.
+                </p>
+                
+                <!-- Quick Stats Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                        <div class="text-3xl font-bold text-slate-800">25%</div>
+                        <div class="text-xs text-stone-500 uppercase tracking-wide mt-1">Target AOR</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                        <div class="text-3xl font-bold text-emerald-600">&gt;95%</div>
+                        <div class="text-xs text-stone-500 uppercase tracking-wide mt-1">Index Efficiency</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                        <div class="text-3xl font-bold text-orange-600">&lt;150ms</div>
+                        <div class="text-xs text-stone-500 uppercase tracking-wide mt-1">Target INP</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                        <div class="text-3xl font-bold text-slate-800">100%</div>
+                        <div class="text-xs text-stone-500 uppercase tracking-wide mt-1">Entity Coverage</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 1: GSO Content Engine -->
+    <section id="gso-engine" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">1. GSO Content Engine</h2>
+                <p class="text-stone-600 max-w-2xl">
+                    To win in Generative Search, we must transition from unstructured text to <strong>Atomic Content Units (ACUs)</strong>. This module defines the structural requirements for content to be LLM-readable and snippet-eligible.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Controls -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
+                        <h3 class="font-bold text-slate-800 mb-4">Select ACU Type</h3>
+                        <div class="space-y-2">
+                            <button onclick="updateACU('core')" class="acu-btn w-full text-left px-4 py-3 rounded-lg border-2 border-orange-500 bg-white shadow-sm font-medium text-slate-800 transition-all">
+                                ⚡ Answer Core (Direct)
+                            </button>
+                            <button onclick="updateACU('summary')" class="acu-btn w-full text-left px-4 py-3 rounded-lg border-2 border-transparent hover:bg-stone-100 font-medium text-stone-600 transition-all">
+                                📝 Summary Module (Context)
+                            </button>
+                            <button onclick="updateACU('deep')" class="acu-btn w-full text-left px-4 py-3 rounded-lg border-2 border-transparent hover:bg-stone-100 font-medium text-stone-600 transition-all">
+                                🔬 Deep Dive (Insight)
+                            </button>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-stone-200">
+                            <h4 class="text-sm font-bold text-slate-700 mb-2">Key Requirement</h4>
+                            <p id="acu-requirement" class="text-sm text-stone-600">
+                                Must be 50–80 words. Focus on the "Why" or "What". Targets Zero-Click SERPs.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Visualization -->
+                <div class="lg:col-span-8">
+                    <div class="bg-slate-900 rounded-2xl p-6 shadow-xl text-stone-300 relative overflow-hidden min-h-[400px]">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 text-9xl font-bold">
+                            &lt;/&gt;
+                        </div>
+                        
+                        <div id="acu-display">
+                            <!-- Dynamic Content Injected Here -->
+                            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                                <div>
+                                    <h3 class="text-white text-xl font-bold">Answer Core</h3>
+                                    <span class="text-xs text-orange-400 font-mono">Target: AI Overviews</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="block text-2xl font-bold text-white">50-80</span>
+                                    <span class="text-xs text-slate-400">Words Max</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4 font-mono text-sm">
+                                <div class="bg-slate-800 p-4 rounded-lg border-l-4 border-orange-500">
+                                    <p class="text-slate-400 mb-2">// HTML Structure</p>
+                                    <p class="text-green-400">&lt;p class="acu-answer-core"&gt;</p>
+                                    <p class="pl-4 text-white">Managed Security Services (MSS) allows enterprises to outsource their cybersecurity monitoring and management...</p>
+                                    <p class="text-green-400">&lt;/p&gt;</p>
+                                </div>
+                                
+                                <div class="bg-slate-800 p-4 rounded-lg border-l-4 border-blue-500">
+                                    <p class="text-slate-400 mb-2">// Schema Pairing (JSON-LD)</p>
+                                    <p class="text-purple-400">"@type": "QAPage",</p>
+                                    <p class="text-purple-400">"mainEntity": {</p>
+                                    <p class="pl-4 text-sky-300">"@type": "Question",</p>
+                                    <p class="pl-4 text-sky-300">"name": "What is MSS?",</p>
+                                    <p class="pl-4 text-sky-300">"acceptedAnswer": { ... }</p>
+                                    <p class="text-purple-400">}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 2: Entity Graph -->
+    <section id="entity-graph" class="py-16 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">2. Semantic Entity Graph</h2>
+                <p class="text-stone-600 max-w-2xl">
+                    We are shifting from keywords to <strong>Entity Ownership</strong>. Hover over the nodes below to visualize the semantic relationships and schema requirements for the Knowledge Graph.
+                </p>
+            </div>
+
+            <!-- CSS Network Diagram -->
+            <div class="relative w-full h-[500px] bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden">
+                
+                <!-- Connector Lines (Absolute Positioning) -->
+                <!-- Center to Top -->
+                <div id="line-services" class="connector-line w-1 h-[35%] top-[15%] left-1/2 -translate-x-1/2 origin-bottom"></div>
+                <!-- Center to Bottom -->
+                <div id="line-locations" class="connector-line w-1 h-[35%] bottom-[15%] left-1/2 -translate-x-1/2 origin-top"></div>
+                <!-- Center to Left -->
+                <div id="line-personnel" class="connector-line h-1 w-[35%] top-1/2 left-[15%] -translate-y-1/2 origin-right"></div>
+                <!-- Top to Right (Services -> Solutions) -->
+                <div id="line-solutions" class="connector-line h-1 w-[25%] top-[15%] left-[50%] -translate-y-1/2 origin-left hidden lg:block"></div>
+
+                <!-- Nodes -->
+                
+                <!-- Center Node: Organization -->
+                <div onmouseenter="highlightGraph('org')" onmouseleave="resetGraph()" class="node absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-slate-800 text-white rounded-full flex flex-col justify-center items-center shadow-xl border-4 border-slate-600 z-20">
+                    <span class="text-4xl mb-2">🏢</span>
+                    <span class="font-bold text-lg">Negro Tech Hub</span>
+                    <span class="text-xs text-slate-400 mt-1">Schema: Organization</span>
+                </div>
+
+                <!-- Top Node: Services -->
+                <div id="node-services" onmouseenter="highlightGraph('services')" onmouseleave="resetGraph()" class="node absolute top-[15%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 p-4 bg-white rounded-xl shadow-md border-2 border-stone-200 text-center z-20">
+                    <div class="font-bold text-slate-800">Services</div>
+                    <div class="text-xs text-stone-500 mt-1">Software, CyberSec</div>
+                    <div class="mt-2 text-[10px] bg-slate-100 inline-block px-2 py-1 rounded">rel: offers</div>
+                </div>
+
+                <!-- Right Node (Desktop): Solutions -->
+                 <div id="node-solutions" class="node hidden lg:flex absolute top-[15%] left-[75%] -translate-x-1/2 -translate-y-1/2 w-40 p-4 bg-white rounded-xl shadow-md border-2 border-stone-200 text-center flex-col justify-center z-20">
+                    <div class="font-bold text-slate-800">Solutions</div>
+                    <div class="text-xs text-stone-500 mt-1">Custom CRM, MSS</div>
+                    <div class="mt-2 text-[10px] bg-slate-100 inline-block px-2 py-1 rounded">rel: provides</div>
+                </div>
+
+                <!-- Bottom Node: Locations -->
+                <div id="node-locations" onmouseenter="highlightGraph('locations')" onmouseleave="resetGraph()" class="node absolute bottom-[15%] left-1/2 -translate-x-1/2 translate-y-1/2 w-40 p-4 bg-white rounded-xl shadow-md border-2 border-stone-200 text-center z-20">
+                    <div class="font-bold text-slate-800">Locations</div>
+                    <div class="text-xs text-stone-500 mt-1">Nairobi, Kenya</div>
+                    <div class="mt-2 text-[10px] bg-slate-100 inline-block px-2 py-1 rounded">rel: isBasedIn</div>
+                </div>
+
+                <!-- Left Node: Personnel -->
+                <div id="node-personnel" onmouseenter="highlightGraph('personnel')" onmouseleave="resetGraph()" class="node absolute top-1/2 left-[15%] -translate-x-1/2 -translate-y-1/2 w-40 p-4 bg-white rounded-xl shadow-md border-2 border-stone-200 text-center z-20">
+                    <div class="font-bold text-slate-800">Personnel</div>
+                    <div class="text-xs text-stone-500 mt-1">Authors, Architects</div>
+                    <div class="mt-2 text-[10px] bg-slate-100 inline-block px-2 py-1 rounded">rel: employs</div>
+                </div>
+
+                <!-- Helper Text -->
+                <div class="absolute bottom-4 right-4 text-xs text-stone-400">
+                    *Hover over nodes to trace relationships
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 3: Technical Health Monitor -->
+    <section id="tech-health" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">3. Technical Health Lab</h2>
+                    <p class="text-stone-600">
+                        Diagnostics for Core Web Vitals (CWV). Adjust the sliders to simulate current performance against the 2025 targets. <br>
+                        <span class="text-sm italic text-orange-600">Proprietary Insight: INP < 150ms correlates with a 15% conversion lift.</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- LCP Card -->
+                <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800">LCP (Loading)</h3>
+                        <span class="text-xs font-mono bg-white border border-stone-200 px-2 py-1 rounded">Target: < 1.8s</span>
+                    </div>
+                    <div class="chart-container h-48 mx-auto">
+                        <canvas id="lcpChart"></canvas>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-xs font-medium text-stone-500 mb-2">Simulate Value (seconds)</label>
+                        <input type="range" id="lcpInput" min="0" max="4" step="0.1" value="1.5" class="w-full accent-orange-600" oninput="updateChart('lcp', this.value)">
+                        <div class="flex justify-between text-xs text-stone-400 mt-1">
+                            <span>0s</span>
+                            <span id="lcpVal" class="font-bold text-slate-800">1.5s</span>
+                            <span>4s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INP Card -->
+                <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800">INP (Interactivity)</h3>
+                        <span class="text-xs font-mono bg-white border border-stone-200 px-2 py-1 rounded">Target: < 150ms</span>
+                    </div>
+                    <div class="chart-container h-48 mx-auto">
+                        <canvas id="inpChart"></canvas>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-xs font-medium text-stone-500 mb-2">Simulate Value (ms)</label>
+                        <input type="range" id="inpInput" min="0" max="500" step="10" value="120" class="w-full accent-orange-600" oninput="updateChart('inp', this.value)">
+                        <div class="flex justify-between text-xs text-stone-400 mt-1">
+                            <span>0ms</span>
+                            <span id="inpVal" class="font-bold text-slate-800">120ms</span>
+                            <span>500ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLS Card -->
+                <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800">CLS (Stability)</h3>
+                        <span class="text-xs font-mono bg-white border border-stone-200 px-2 py-1 rounded">Target: < 0.05</span>
+                    </div>
+                    <div class="chart-container h-48 mx-auto">
+                        <canvas id="clsChart"></canvas>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-xs font-medium text-stone-500 mb-2">Simulate Value</label>
+                        <input type="range" id="clsInput" min="0" max="0.25" step="0.01" value="0.03" class="w-full accent-orange-600" oninput="updateChart('cls', this.value)">
+                        <div class="flex justify-between text-xs text-stone-400 mt-1">
+                            <span>0</span>
+                            <span id="clsVal" class="font-bold text-slate-800">0.03</span>
+                            <span>0.25</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 4: Roadmap -->
+    <section id="roadmap" class="py-16 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">4. 12-Month Execution Roadmap</h2>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- Phase 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                    <button onclick="togglePhase('phase1')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-stone-50 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="h-10 w-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold">1</div>
+                            <div>
+                                <h3 class="font-bold text-slate-800">Phase 1: Infrastructure & Foundation</h3>
+                                <p class="text-sm text-stone-500">0–3 Months • Technical SEO & CWV</p>
+                            </div>
+                        </div>
+                        <span class="text-stone-400 text-xl font-bold">+</span>
+                    </button>
+                    <div id="phase1" class="timeline-content bg-stone-50 border-t border-stone-100">
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-start">
+                                <span class="inline-block px-2 py-1 text-xs font-bold text-white bg-red-500 rounded mr-3 mt-1">P0</span>
+                                <p class="text-sm text-stone-700"><strong>Critical:</strong> Complete CWV remediation (LCP/INP/CLS). Deploy Critical CSS.</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="inline-block px-2 py-1 text-xs font-bold text-white bg-orange-500 rounded mr-3 mt-1">P1</span>
+                                <p class="text-sm text-stone-700">Deploy XML Sitemap Index. Enforce canonical structure.</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="inline-block px-2 py-1 text-xs font-bold text-white bg-orange-500 rounded mr-3 mt-1">P1</span>
+                                <p class="text-sm text-stone-700">Complete GMB optimization & LocalBusiness schema.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                    <button onclick="togglePhase('phase2')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-stone-50 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="h-10 w-10 rounded-full bg-orange-600 text-white flex items-center justify-center font-bold">2</div>
+                            <div>
+                                <h3 class="font-bold text-slate-800">Phase 2: Content Engineering</h3>
+                                <p class="text-sm text-stone-500">3–6 Months • Data Modeling & Schema</p>
+                            </div>
+                        </div>
+                        <span class="text-stone-400 text-xl font-bold">+</span>
+                    </button>
+                    <div id="phase2" class="timeline-content bg-stone-50 border-t border-stone-100">
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-start">
+                                <span class="inline-block px-2 py-1 text-xs font-bold text-white bg-red-500 rounded mr-3 mt-1">P0</span>
+                                <p class="text-sm text-stone-700"><strong>Critical:</strong> Refactor top 50 informational pages into ACUs.</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="inline-block px-2 py-1 text-xs font-bold text-white bg-orange-500 rounded mr-3 mt-1">P1</span>
+                                <p class="text-sm text-stone-700">Implement FAQPage, HowTo, and Service schema.</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="inline-block px-2 py-1 text-xs font-bold text-white bg-orange-500 rounded mr-3 mt-1">P1</span>
+                                <p class="text-sm text-stone-700">Deploy Personnel schema on author bios.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                    <button onclick="togglePhase('phase3')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-stone-50 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="h-10 w-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">3</div>
+                            <div>
+                                <h3 class="font-bold text-slate-800">Phase 3: Authority & Dominance</h3>
+                                <p class="text-sm text-stone-500">6–12 Months • Video SEO & E-E-A-T</p>
+                            </div>
+                        </div>
+                        <span class="text-stone-400 text-xl font-bold">+</span>
+                    </button>
+                    <div id="phase3" class="timeline-content bg-stone-50 border-t border-stone-100">
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-start">
+                                <span class="inline-block px-2 py-1 text-xs font-bold text-white bg-red-500 rounded mr-3 mt-1">P0</span>
+                                <p class="text-sm text-stone-700"><strong>Critical:</strong> Targeted optimization of ACUs for AOR metrics.</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="inline-block px-2 py-1 text-xs font-bold text-white bg-orange-500 rounded mr-3 mt-1">P1</span>
+                                <p class="text-sm text-stone-700">Deploy VideoObject schema + full transcripts.</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="inline-block px-2 py-1 text-xs font-bold text-white bg-orange-500 rounded mr-3 mt-1">P1</span>
+                                <p class="text-sm text-stone-700">Integrate first-party case studies with Person schema.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 5: Analytics -->
+    <section class="py-16 bg-white pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">5. KPI Command Center</h2>
+                    <p class="text-stone-600 mb-6">
+                        Measuring success in the AI era requires tracking multi-dimensional metrics. Our primary goal is <strong>Answer Ownership Rate (AOR)</strong>.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center p-3 bg-stone-50 rounded-lg border border-stone-200">
+                            <span class="h-3 w-3 rounded-full bg-indigo-500 mr-3"></span>
+                            <span class="text-sm font-bold text-slate-700 w-40">AOR</span>
+                            <span class="text-sm text-stone-600">> 25% (High-Value Queries)</span>
+                        </li>
+                        <li class="flex items-center p-3 bg-stone-50 rounded-lg border border-stone-200">
+                            <span class="h-3 w-3 rounded-full bg-emerald-500 mr-3"></span>
+                            <span class="text-sm font-bold text-slate-700 w-40">Visibility Share</span>
+                            <span class="text-sm text-stone-600">+40% YoY Growth</span>
+                        </li>
+                        <li class="flex items-center p-3 bg-stone-50 rounded-lg border border-stone-200">
+                            <span class="h-3 w-3 rounded-full bg-orange-500 mr-3"></span>
+                            <span class="text-sm font-bold text-slate-700 w-40">Index Efficiency</span>
+                            <span class="text-sm text-stone-600">> 95%</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="chart-container">
+                        <canvas id="kpiChart"></canvas>
+                    </div>
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-stone-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-2">Negro Tech Hub Technical SEO Division</p>
+        <p class="text-xs text-stone-600">Developed and maintained by Craig Robinson Onganga • 2025–2026</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- DATA & STATE ---
+        const acuData = {
+            core: {
+                title: "Answer Core",
+                target: "AI Overviews (Direct Answer)",
+                words: "50-80 Words",
+                desc: "Direct, unambiguous answer to a specific query (The 'Why' or 'What').",
+                color: "text-orange-400",
+                border: "border-orange-500",
+                html: `&lt;p class="acu-answer-core"&gt;\n  Managed Security Services (MSS) allows enterprises to...\n&lt;/p&gt;`,
+                schema: `"@type": "QAPage",\n"mainEntity": {\n  "@type": "Question",\n  "name": "What is MSS?",\n  ...`
+            },
+            summary: {
+                title: "Summary Module",
+                target: "Featured Snippet (Paragraph)",
+                words: "100-150 Words",
+                desc: "High-level summary or comparative context (The 'How'). Visible above the fold.",
+                color: "text-emerald-400",
+                border: "border-emerald-500",
+                html: `&lt;div class="acu-summary"&gt;\n  &lt;h2&gt;Key Benefits of MSS&lt;/h2&gt;\n  &lt;p&gt;MSS providers offer 24/7 monitoring...&lt;/p&gt;\n&lt;/div&gt;`,
+                schema: `"@type": "Article",\n"articleBody": "MSS providers offer 24/7 monitoring...",\n"description": "..."`
+            },
+            deep: {
+                title: "Deep Dive Module",
+                target: "Long-Form Snippets & Citations",
+                words: "250-400 Words",
+                desc: "Detailed analysis, methodology, or proprietary data (The 'Insight').",
+                color: "text-blue-400",
+                border: "border-blue-500",
+                html: `&lt;section class="acu-deep-dive"&gt;\n  &lt;h3&gt;Methodology&lt;/h3&gt;\n  &lt;ol&gt;\n    &lt;li&gt;Threat Detection...&lt;/li&gt;\n  &lt;/ol&gt;\n&lt;/section&gt;`,
+                schema: `"@type": "TechArticle",\n"proficiencyLevel": "Expert",\n"step": [\n  { "@type": "HowToStep", ... }\n]`
+            }
+        };
+
+        // --- INTERACTIVITY FUNCTIONS ---
+
+        // 1. ACU Switcher
+        function updateACU(type) {
+            const data = acuData[type];
+            const display = document.getElementById('acu-display');
+            const requirement = document.getElementById('acu-requirement');
+            
+            // Update Requirement Text
+            requirement.innerHTML = `Must be ${data.words}. ${data.desc}`;
+
+            // Update Active Button Styles
+            document.querySelectorAll('.acu-btn').forEach(btn => {
+                btn.classList.remove('border-orange-500', 'bg-white', 'shadow-sm', 'text-slate-800');
+                btn.classList.add('border-transparent', 'text-stone-600');
+            });
+            event.currentTarget.classList.remove('border-transparent', 'text-stone-600');
+            event.currentTarget.classList.add('border-orange-500', 'bg-white', 'shadow-sm', 'text-slate-800');
+
+            // Render Visualization
+            display.innerHTML = `
+                <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4 animate-fade-in">
+                    <div>
+                        <h3 class="text-white text-xl font-bold">${data.title}</h3>
+                        <span class="text-xs ${data.color} font-mono">Target: ${data.target}</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-2xl font-bold text-white">${data.words.split(' ')[0]}</span>
+                        <span class="text-xs text-slate-400">Words Max</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-4 font-mono text-sm">
+                    <div class="bg-slate-800 p-4 rounded-lg border-l-4 ${data.border}">
+                        <p class="text-slate-400 mb-2">// HTML Structure</p>
+                        <pre class="text-green-400 whitespace-pre-wrap font-mono">${data.html}</pre>
+                    </div>
+                    
+                    <div class="bg-slate-800 p-4 rounded-lg border-l-4 border-slate-500">
+                        <p class="text-slate-400 mb-2">// Schema Pairing</p>
+                        <pre class="text-purple-400 whitespace-pre-wrap font-mono">${data.schema}</pre>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 2. Entity Graph Highlight
+        function highlightGraph(nodeId) {
+            // Reset first
+            resetGraph();
+
+            // Highlight Logic
+            const node = document.getElementById(`node-${nodeId}`);
+            
+            // Highlight connections based on blueprint logic
+            if (nodeId === 'org') {
+                document.querySelectorAll('.connector-line').forEach(l => l.classList.add('active-line'));
+                document.querySelectorAll('.node').forEach(n => n.classList.add('active-node'));
+            } else if (nodeId === 'services') {
+                document.getElementById('line-services').classList.add('active-line');
+                document.getElementById('line-solutions').classList.add('active-line');
+                document.getElementById('node-services').classList.add('active-node');
+                document.getElementById('node-solutions').classList.add('active-node');
+            } else if (nodeId === 'locations') {
+                document.getElementById('line-locations').classList.add('active-line');
+                document.getElementById('node-locations').classList.add('active-node');
+            } else if (nodeId === 'personnel') {
+                document.getElementById('line-personnel').classList.add('active-line');
+                document.getElementById('node-personnel').classList.add('active-node');
+            }
+        }
+
+        function resetGraph() {
+            document.querySelectorAll('.connector-line').forEach(l => l.classList.remove('active-line'));
+            document.querySelectorAll('.node').forEach(n => n.classList.remove('active-node'));
+        }
+
+        // 3. Roadmap Toggle
+        function togglePhase(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('expanded')) {
+                el.classList.remove('expanded');
+            } else {
+                // Close others
+                document.querySelectorAll('.timeline-content').forEach(c => c.classList.remove('expanded'));
+                el.classList.add('expanded');
+            }
+        }
+
+        // --- CHARTS (Chart.js) ---
+
+        // Config Helpers
+        const gaugeOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '80%',
+            plugins: {
+                tooltip: { enabled: false },
+                legend: { display: false }
+            },
+            animation: { duration: 500 }
+        };
+
+        // LCP Chart
+        const lcpCtx = document.getElementById('lcpChart').getContext('2d');
+        let lcpChart = new Chart(lcpCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Current', 'Remaining'],
+                datasets: [{
+                    data: [1.5, 0.3], // Target is 1.8. 1.8 - 1.5 = 0.3
+                    backgroundColor: ['#4f46e5', '#e5e7eb'], // Indigo
+                    borderWidth: 0
+                }]
+            },
+            options: { ...gaugeOptions, rotation: -90, circumference: 180 }
+        });
+
+        // INP Chart
+        const inpCtx = document.getElementById('inpChart').getContext('2d');
+        let inpChart = new Chart(inpCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Current', 'Remaining'],
+                datasets: [{
+                    data: [120, 30], // Target 150
+                    backgroundColor: ['#ea580c', '#e5e7eb'], // Orange
+                    borderWidth: 0
+                }]
+            },
+            options: { ...gaugeOptions, rotation: -90, circumference: 180 }
+        });
+
+        // CLS Chart
+        const clsCtx = document.getElementById('clsChart').getContext('2d');
+        let clsChart = new Chart(clsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Current', 'Remaining'],
+                datasets: [{
+                    data: [0.03, 0.02], // Target 0.05
+                    backgroundColor: ['#059669', '#e5e7eb'], // Emerald
+                    borderWidth: 0
+                }]
+            },
+            options: { ...gaugeOptions, rotation: -90, circumference: 180 }
+        });
+
+        // Update Charts on Slider Input
+        function updateChart(type, val) {
+            val = parseFloat(val);
+            document.getElementById(type + 'Val').innerText = val + (type === 'lcp' ? 's' : type === 'inp' ? 'ms' : '');
+            
+            let target, chart;
+            if (type === 'lcp') { target = 1.8; chart = lcpChart; }
+            else if (type === 'inp') { target = 150; chart = inpChart; }
+            else { target = 0.05; chart = clsChart; }
+
+            // Logic: if val > target, it's bad (full red?). 
+            // Simple visual logic: Fill amount relative to max on slider
+            // For LCP: Max 4. Target 1.8.
+            // For Gauge visuals, let's keep it simple: Fill % = Val / MaxSlider
+            
+            let max = type === 'lcp' ? 4 : type === 'inp' ? 500 : 0.25;
+            let remaining = max - val;
+            
+            // Color logic
+            let color = '#059669'; // Green
+            if (val > target) color = '#ef4444'; // Red
+
+            chart.data.datasets[0].data = [val, remaining];
+            chart.data.datasets[0].backgroundColor = [color, '#e5e7eb'];
+            chart.update();
+        }
+
+        // KPI Polar Chart
+        const kpiCtx = document.getElementById('kpiChart').getContext('2d');
+        // Labels wrapping logic
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            return label.split(' ');
+        }
+
+        new Chart(kpiCtx, {
+            type: 'polarArea',
+            data: {
+                labels: ['Answer Ownership', 'Visibility Share', 'Indexation Eff.', 'Semantic Score', 'Conversions'].map(wrapLabel),
+                datasets: [{
+                    label: '2026 Targets',
+                    data: [25, 40, 95, 100, 15],
+                    backgroundColor: [
+                        'rgba(79, 70, 229, 0.6)', // Indigo
+                        'rgba(16, 185, 129, 0.6)', // Emerald
+                        'rgba(245, 158, 11, 0.6)', // Amber
+                        'rgba(234, 88, 12, 0.6)',  // Orange
+                        'rgba(59, 130, 246, 0.6)'  // Blue
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        ticks: { display: false },
+                        grid: { color: '#e5e7eb' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                         callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) return label.join(' ');
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
